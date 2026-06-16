@@ -1,0 +1,105 @@
+- [ ] auth.py
+    - [ ] GET / — Read Root
+    - [ ] GET /api/v1/auth/methods/ — Listar métodos 2FA
+    - [ ] POST /api/v1/auth/methods/ — Crear método 2FA
+    - [ ] DELETE /api/v1/auth/methods/{method2fa_id} — Eliminar método 2FA (soft delete)
+    - [ ] PUT /api/v1/auth/methods/{method2fa_id} — Actualizar método 2FA
+    - [ ] POST /api/v1/auth/login — Login de usuario (con 2FA y JWT)
+    - [ ] POST /api/v1/auth/refresh — Renovar token de acceso
+    - [ ] POST /api/v1/auth/totp/activate — Activar 2FA
+    - [ ] POST /api/v1/auth/totp/confirm — Confirmar 2FA
+    - [ ] POST /api/v1/auth/totp/deactivate — Desactivar método 2FA
+    - [ ] POST /api/v1/auth/verify — Verificar token de acceso
+    - [ ] GET /api/v1/auth/verify-simple — Verificación simple de token
+- [ ] category.py
+    - [ ] GET /api/v1/categories/ — Listar categorías paginadas (público)
+    - [ ] POST /api/v1/categories/ — Crear categoría (solo admin)
+    - [ ] DELETE /api/v1/categories/{category_id} — Eliminar categoría (solo admin, soft delete)
+    - [ ] GET /api/v1/categories/{category_id} — Obtener categoría por ID (público)
+    - [ ] PUT /api/v1/categories/{category_id} — Actualizar categoría (solo admin)
+    - [ ] GET /api/v1/categories/{parent_id}/children — Listar categorías hijas (público)
+    - [ ] GET /api/v1/categories/admin/all — Listar todas las categorías (solo admin)
+- [ ] company.py
+    - [ ] POST /api/v1/companies/ — Crear compañía (solo admin)
+    - [ ] GET /api/v1/companies/ — Listar compañías paginadas (admin: todas, customer: solo la suya)
+    - [ ] GET /api/v1/companies/{company_id} — Obtener compañía por ID (admin: cualquiera, customer: solo la suya)
+    - [ ] PUT /api/v1/companies/{company_id} — Actualizar compañía (solo admin)
+    - [ ] DELETE /api/v1/companies/{company_id} — Eliminar compañía (solo admin, soft delete)
+- [ ] company-country.py
+    - [ ] POST /api/v1/company-country/ — Crear configuración (solo admin)
+    - [ ] GET /api/v1/company-country/ — Listar configuraciones paginadas (admin: todas, customer: solo las de su compañía)
+    - [ ] GET /api/v1/company-country/{company-country-id} — Obtener configuración por ID (admin: cualquiera, customer: solo las de su compañía)
+    - [ ] PUT /api/v1/company-country/{company-country-id} — Actualizar configuración (solo admin)
+    - [ ] DELETE /api/v1/company-country/{company-country-id} — Eliminar configuración (solo admin)
+    - [ ] GET /api/v1/company-country/billing-prefix/{company-id}/{country-id} — Obtener prefijo de facturación
+- [ ] country.py
+    - [ ] GET /api/v1/country/ — Listar países paginados, con filtros y búsqueda (público)
+    - [ ] GET /api/v1/country/{country_id} — Obtener país por ID (público)
+    - [ ] POST /api/v1/country/ — Crear país (solo admin)
+    - [ ] PUT /api/v1/country/{country_id} — Actualizar país (solo admin)
+    - [ ] DELETE /api/v1/country/{country_id} — Eliminar país (solo admin)
+- [ ] customer.py
+    - [ ] GET /api/v1/customers/ — Listar customers paginados, con filtros por sponsor_id y status
+    - [ ] GET /api/v1/customers/my/downline — Obtener el downline jerárquico del customer actual (solo rol customer)
+    - [ ] GET /api/v1/customers/my/downline/direct — Obtener el downline directo (lista plana) del customer actual (solo rol customer)
+    - [ ] GET /api/v1/customers/{customer_id} — Obtener un customer por ID
+    - [ ] POST /api/v1/customers/ — Crear un nuevo customer
+    - [ ] PUT /api/v1/customers/{customer_id} — Actualizar un customer
+    - [ ] DELETE /api/v1/customers/{customer_id} — Eliminar un customer
+- [ ] method2fa.py
+    - [ ] GET /api/v1/method2fa/ — Listar métodos 2FA activos (solo admin)
+    - [ ] POST /api/v1/method2fa/ — Crear método 2FA (solo admin)
+    - [ ] PUT /api/v1/method2fa/{method2fa_id} — Actualizar método 2FA por ID (solo admin)
+    - [ ] DELETE /api/v1/method2fa/{method2fa_id} — Eliminar (soft delete) método 2FA por ID (solo admin)
+- [ ] product.py
+    - [ ] POST /api/v1/products/ — Crear producto (solo admin)
+    - [ ] POST /api/v1/products/stock/adjust — Ajustar stock en almacén (solo admin)
+    - [ ] POST /api/v1/products/stock/reserve — Reservar stock para una orden (solo admin)
+    - [ ] POST /api/v1/products/import/csv — Importar productos desde CSV (solo admin)
+    - [ ] (No existen endpoints GET, PUT ni DELETE para productos)
+- [ ] province.py
+    - [ ] GET /api/v1/provinces/ — Listar provincias paginadas, con filtros y búsqueda (público)
+    - [ ] POST /api/v1/provinces/search — Búsqueda avanzada de provincias con filtros complejos (público)
+    - [ ] GET /api/v1/provinces/{province_id} — Obtener una provincia por ID (público)
+    - [ ] POST /api/v1/provinces/ — Crear provincia (solo admin)
+    - [ ] PUT /api/v1/provinces/{province_id} — Actualizar provincia (solo admin)
+    - [ ] DELETE /api/v1/provinces/{province_id} — Eliminar provincia lógicamente (solo admin)
+- [ ] user.py
+    - [ ] POST /api/v1/users/ — Crear usuario (rol customer por defecto, requiere sponsor_id)
+    - [ ] GET /api/v1/users/ — Listar usuarios activos paginados, con filtros (solo admin)
+    - [ ] GET /api/v1/users/{user_id} — Obtener usuario por ID (requiere autenticación)
+    - [ ] PUT /api/v1/users/me — Actualizar mi perfil (usuario autenticado)
+    - [ ] PUT /api/v1/users/{user_id} — Actualizar usuario (solo admin)
+    - [ ] DELETE /api/v1/users/{user_id} — Eliminar usuario (soft delete, requiere autenticación)
+    - [ ] POST /api/v1/users/search — Búsqueda avanzada de usuarios con filtros complejos (solo admin)
+- [ ] user-address.py
+    - [ ] GET /api/v1/user-address/me — Listar mis direcciones (usuario autenticado)
+    - [ ] POST /api/v1/user-address/me — Crear dirección (usuario autenticado)
+    - [ ] PUT /api/v1/user-address/me/{address-id} — Actualizar dirección (usuario autenticado)
+    - [ ] DELETE /api/v1/user-address/me/{address-id} — Eliminar dirección (usuario autenticado)
+    - [ ] GET /api/v1/user-address/{user-id} — Listar direcciones de cualquier usuario (solo admin o el propio usuario)
+- [ ] user-profile.py
+    - [ ] GET /api/v1/user-profile/me — Obtener mi perfil (usuario autenticado)
+    - [ ] POST /api/v1/user-profile/me — Crear mi perfil (usuario autenticado, solo si no existe)
+    - [ ] PUT /api/v1/user-profile/me — Actualizar mi perfil (usuario autenticado)
+    - [ ] DELETE /api/v1/user-profile/me — Eliminar mi perfil (usuario autenticado)
+    - [ ] GET /api/v1/user-profile/{user-id} — Obtener perfil de cualquier usuario (solo admin)
+- [ ] user-totp.py
+    - [ ] POST /api/v1/user-totp/activate — Activar 2FA (genera secreto y QR para el usuario autenticado)
+    - [ ] POST /api/v1/user-totp/confirm — Confirmar 2FA (confirma el código del método 2FA para el usuario autenticado)
+    - [ ] POST /api/v1/user-totp/deactivate — Desactivar método 2FA para un usuario (solo admin, soft delete)
+- [ ] warehouse.py
+    - [ ] POST /api/v1/warehouse/ — Crear almacén (admins pueden especificar company_id, otros usuarios solo para su propia compañía)
+    - [ ] GET /api/v1/warehouse/ — Listar almacenes paginados, con filtros por compañía, país, provincia, búsqueda y opción de mostrar solo activos
+    - [ ] GET /api/v1/warehouse/{warehouse_id} — Obtener almacén por ID
+    - [ ] PUT /api/v1/warehouse/{warehouse_id} — Actualizar almacén (solo admin)
+    - [ ] DELETE /api/v1/warehouse/{warehouse_id} — Eliminar almacén (soft delete, solo admin)
+    - [ ] GET /api/v1/warehouse/main/{company_id}/{country_id} — Obtener almacén principal para una compañía y país
+    - [ ] GET /api/v1/warehouse/by-location/{company_id}/{country_id} — Listar almacenes por ubicación (filtros: provincia, ciudad)
+- [ ] warehouse_fixed.py
+    - [ ] POST /api/v1/warehouse_fixed/ — Crear almacén fijo (solo admin)
+    - [ ] GET /api/v1/warehouse_fixed/ — Listar almacenes fijos paginados, con filtros por compañía, país, provincia, búsqueda y opción de mostrar solo activos
+    - [ ] GET /api/v1/warehouse_fixed/{warehouse_id} — Obtener almacén fijo por ID
+    - [ ] PUT /api/v1/warehouse_fixed/{warehouse_id} — Actualizar almacén fijo (solo admin)
+    - [ ] DELETE /api/v1/warehouse_fixed/{warehouse_id} — Eliminar almacén fijo (soft delete, solo admin)
+    - [ ] GET /api/v1/warehouse_fixed/default/{company_id}/{country_id} — Obtener almacén por defecto para una compañía y país
